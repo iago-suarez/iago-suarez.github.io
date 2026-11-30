@@ -118,7 +118,7 @@ test("keeps the page and poster usable if the background download fails", async 
 test("renders the complete redesigned portfolio and its local project link", () => {
   const { container } = renderHome();
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-    "Staff ML EngineerComputer Vision Researcher",
+    "Senior ML Engineer,Computer Vision Researcher",
   );
   expect(container.querySelectorAll("main section")).toHaveLength(8);
   expect(container.querySelectorAll("#publications article")).toHaveLength(8);

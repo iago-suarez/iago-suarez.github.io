@@ -117,17 +117,17 @@ export default function Hero() {
       <div className="relative z-10 w-full h-full min-h-[560px] flex items-center px-4 md:px-10 lg:px-20">
         <div className="max-w-2xl pt-16 animate-rise">
           <span className="inline-block font-label text-xs tracking-widest uppercase text-primary-200 mb-4">
-            {"Qualcomm XR Labs Europe"}
+            {"Incode Technologies"}
           </span>
           <h1 className="font-heading text-4xl md:text-6xl font-semibold leading-[1.05] text-background-50">
-            {"Staff ML Engineer"}
+            {"Senior ML Engineer,"}
             <br />
-            <span className="italic text-primary-300">{"Computer Vision"}</span>
+            <span className="text-primary-300">{"Computer Vision"}</span>
             {" Researcher"}
           </h1>
           <p className="mt-5 text-base md:text-lg text-background-100/90 max-w-xl">
             {
-              "Computer vision, 3D geometry, and deep learning. Building production-grade SLAM and SfM systems for the next generation of AR/VR headsets."
+              "Computer Vision, 3D Geometry, and Deep Learning. Now building Image Generators, Deepfake detectors and Agentic Systems for the industry."
             }
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

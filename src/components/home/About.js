@@ -34,17 +34,17 @@ export default function About() {
         <div className="space-y-5">
           <p className="font-heading text-xl md:text-2xl leading-snug text-foreground-950">
             {
-              "I hold a B.Sc. in Computer Science, an M.Sc. in Artificial Intelligence, and a Ph.D. in AI. My research focuses on computer vision, 3D geometry, and deep learning, with peer-reviewed publications in top venues and open-source contributions, including code that has been merged into OpenCV."
+              "I hold a B.Sc. in Computer Science, a M.Sc. and a Ph.D. in AI. My research focuses on computer vision, 3D geometry, and deep learning, with peer-reviewed publications in top venues and open-source contributions, including code that has been merged into OpenCV."
             }
           </p>
           <p className="text-base md:text-lg leading-relaxed text-foreground-700">
             {
-              "I previously co-founded XOIA Soft Dev., where I led the development of urban AR solutions, and drove computer-vision initiatives at The Graffter and New Horizon Technologies spanning Mixed Reality, robotics, video surveillance, and medical imaging products."
+              "I previously co-founded XOIA Soft Dev., where I led the development of urban AR solutions, and drove computer-vision initiatives at The Graffter and New Horizon Technologies spanning Mixed Reality, robotics, video surveillance, and medical imaging products. As a Staff ML Engineer at Qualcomm XR Labs, I designed production-grade SLAM and SfM for Android XR."
             }
           </p>
           <p className="text-base md:text-lg leading-relaxed text-foreground-700">
             {
-              "I currently serve as a Staff Machine Learning Engineer at Qualcomm XR Labs Europe, designing production-grade SLAM and SfM systems that power the next generation of AR/VR headsets."
+              "I currently serve as a Sr. Machine Learning Engineer at Incode Technologies, fine-tuning Image Generators, designing agentic systems, and researching at deepfake detection."
             }
           </p>
         </div>
