@@ -4,8 +4,7 @@ import Hero from "../components/home/Hero";
 import About from "../components/home/About";
 import Publications from "../components/home/Publications";
 import Education from "../components/home/Education";
-import Teaching from "../components/home/Teaching";
-import Presentations from "../components/home/Presentations";
+import TeachingTalks from "../components/home/TeachingTalks";
 import Awards from "../components/home/Awards";
 import Projects from "../components/home/Projects";
 import Contact from "../components/home/Contact";
@@ -30,8 +29,7 @@ export default function Home() {
         <About />
         <Publications />
         <Education />
-        <Teaching />
-        <Presentations />
+        <TeachingTalks />
         <Awards />
         <Projects />
         <Contact />

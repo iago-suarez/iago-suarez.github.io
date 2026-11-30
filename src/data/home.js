@@ -586,7 +586,13 @@ export const talks = [
 
 export const awards = [
   {
+    year: 2026,
+    text: "Best Full Paper Award at CEIG 2026 for “DesigNet: Learning to Draw Vector Graphics as Designers Do”",
+    links: [],
+  },
+  {
     text: "Excellent PhD Award, Computer Science Faculty, Universidad Politécnica de Madrid (January, 2024)",
+    year: 2024,
     links: [
       {
         label: "recording",
@@ -596,18 +602,22 @@ export const awards = [
   },
   {
     text: "Reading Group Competition Award. International Computer Vision Summer School (ICVSS), 2022",
+    year: 2022,
     links: [],
   },
   {
     text: "Cum Laude PhD (November, 2021)",
+    year: 2021,
     links: [],
   },
   {
     text: "Best Student Paper Award of ibPRIA 2019",
+    year: 2019,
     links: [],
   },
   {
     text: "Best PhD Thesis Award in the ICT field of the Polytechnic University of Madrid (May, 2019)",
+    year: 2019,
     links: [
       {
         label: "video",
@@ -621,6 +631,7 @@ export const awards = [
   },
   {
     text: "Primer Premio al mejor Trabajo Fin de Grado de Soft. Libre (November, 2015)",
+    year: 2015,
     links: [],
   },
 ];

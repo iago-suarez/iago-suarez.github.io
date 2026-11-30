@@ -120,7 +120,10 @@ test("renders the complete redesigned portfolio and its local project link", () 
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Senior ML Engineer,Computer Vision Researcher",
   );
-  expect(container.querySelectorAll("main section")).toHaveLength(8);
+  expect(container.querySelectorAll("main section")).toHaveLength(7);
+  expect(within(container.querySelector("#teaching")).getByRole("heading", { name: "Teaching & Talks" })).toBeInTheDocument();
+  expect(container.querySelectorAll("#presentations li")).toHaveLength(6);
+  expect(container.querySelectorAll("#teaching details ul li")).toHaveLength(8);
   expect(container.querySelectorAll("#publications article")).toHaveLength(8);
   expect(container.querySelectorAll("#projects img")).toHaveLength(6);
   expect(container.querySelector("#contact")).toHaveTextContent(
@@ -132,7 +135,7 @@ test("renders the complete redesigned portfolio and its local project link", () 
   expect(
     container.querySelectorAll('a[href*="readdy.ai"], img[src*="new_look"]'),
   ).toHaveLength(0);
-  expect(observe).toHaveBeenCalledTimes(8);
+  expect(observe).toHaveBeenCalledTimes(7);
 });
 
 test("opens the mobile menu, closes it after navigation, and supports Escape", () => {

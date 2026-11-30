@@ -137,7 +137,6 @@ export default function Hero() {
                   "publications",
                   "education",
                   "teaching",
-                  "presentations",
                 ].includes(id),
               )
               .map(([id, label]) => (
@@ -152,9 +151,7 @@ export default function Hero() {
                 >
                   {id === "publications"
                     ? "View Publications"
-                    : id === "presentations"
-                      ? "Presentations"
-                      : label}
+                    : label}
                 </a>
               ))}
           </div>
