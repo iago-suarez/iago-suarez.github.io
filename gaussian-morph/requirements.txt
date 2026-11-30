@@ -1,0 +1,5 @@
+﻿gsplat==1.5.3
+ninja==1.13.2
+imageio-ffmpeg==0.8.2
+Pillow==13.0.0
+sharp @ git+https://github.com/apple-aiml-research/ml-sharp.git@aed6527499ef91cba3b54c18d49a870f25947190
