@@ -1,4 +1,5 @@
 import React from 'react'
+import '../App.css'
 import ElsedHeader from '../images/ElsedHeader.jpg'
 import * as Icon from 'react-bootstrap-icons'
 
@@ -61,7 +62,7 @@ const Elsed = () => {
         <br/>
 
         <div>
-          <img className="w-100" src={ElsedHeader}/>
+          <img className="w-100" src={ElsedHeader} alt="ELSED line segment detection results"/>
         </div>
         <br/>
         <br/>

@@ -1,0 +1,161 @@
+.home-page {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  font-weight: 400;
+  text-align: left;
+}
+
+/* Contain Bootstrap and the older project page's global styles. */
+.home-page h1,
+.home-page h2,
+.home-page h3,
+.home-page h4,
+.home-page h5,
+.home-page h6 {
+  letter-spacing: normal;
+}
+.home-page a:hover {
+  text-decoration: none;
+}
+.home-page .underline:hover {
+  text-decoration: underline;
+}
+.home-page button {
+  border-radius: 0;
+}
+.home-page .mobile-navigation {
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+}
+.home-page :focus-visible {
+  outline: 2px solid oklch(var(--primary-500));
+  outline-offset: 4px;
+}
+.home-page .skip-link {
+  position: fixed;
+  z-index: 100;
+  top: -100px;
+  left: 16px;
+  padding: 12px 20px;
+  background: oklch(var(--background-50));
+  color: oklch(var(--foreground-950));
+}
+.home-page .skip-link:focus {
+  top: 8px;
+}
+
+/* Frame the original photo directly, without a pre-crop or extra scaling. */
+.home-page .hero-photo {
+  object-fit: cover;
+  object-position: 62% 62%;
+  filter: brightness(1.1);
+}
+.home-page .hero-text-shade {
+  background: linear-gradient(
+    90deg,
+    rgb(8 23 43 / 72%) 0%,
+    rgb(8 23 43 / 50%) 28%,
+    rgb(8 23 43 / 16%) 49%,
+    transparent 66%
+  );
+}
+.home-page .hero-edge-shade {
+  background: linear-gradient(
+    180deg,
+    rgb(8 23 43 / 20%),
+    transparent 16%,
+    transparent 85%,
+    rgb(8 23 43 / 16%)
+  );
+}
+
+@media (max-width: 767px) {
+  .home-page .hero-photo {
+    object-position: 63% 58%;
+  }
+  .home-page .hero-text-shade {
+    background: linear-gradient(90deg, rgb(8 23 43 / 72%), rgb(8 23 43 / 24%));
+  }
+}
+
+.home-page .section-spacing {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+.home-page .contact-spacing {
+  padding-top: 2.5rem;
+}
+.home-page .section-heading {
+  margin-bottom: 1.5rem;
+}
+.home-page .awards-layout {
+  column-gap: 2.5rem;
+}
+.home-page .project-intro {
+  margin-bottom: 1.5rem;
+}
+.home-page .publication-card {
+  grid-template-columns: minmax(0, 1fr);
+}
+.home-page .publication-image {
+  position: relative;
+  height: 10rem;
+}
+.home-page .publication-thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem;
+}
+.home-page .publication-details {
+  min-width: 0;
+  padding: 1rem;
+}
+.home-page .publication-details > .mb-2 {
+  margin-bottom: 0.25rem;
+}
+.home-page .publication-links {
+  margin-top: 0.75rem;
+}
+.home-page .education-layout > ol > li {
+  padding-bottom: 1.5rem;
+}
+.home-page .education-layout > ol > li:last-child {
+  padding-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .home-page .section-spacing {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  .home-page .contact-spacing {
+    padding-top: 3rem;
+  }
+  .home-page .publication-card {
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+  .home-page .publication-image {
+    height: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-page .awards-layout > .section-heading {
+    margin-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-active {
+    scroll-behavior: auto;
+  }
+  .home-page *,
+  .home-page *::before,
+  .home-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
