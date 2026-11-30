@@ -4,8 +4,7 @@ This is just the code of my personal website
 
 ## Homepage design
 
-The homepage implements the blue design saved in `new_look/BlueWebSanSerif.htm`
-using the existing React app, with Manrope sans-serif headings and body text.
+The homepage uses a blue palette with Manrope sans-serif headings and body text.
 Its sections live in `src/components/home/`, with publication and project content in
 `src/data/home.js`. The reference styling is scoped to `.home-page` in
 `src/styles/home-reference.css`; interaction and accessibility styles are in
@@ -14,11 +13,18 @@ Images, PDFs, videos, the `/elsed` route, and its WebAssembly demo use the exist
 project assets and GitHub Pages setup.
 
 Run `npm install`, then `npm start` to develop, or `npm run build` to create the
-production output in `build/`. Run `npm test -- --watchAll=false` for navigation
-and routing tests. When `new_look/` is present, the tests also compare each section's
-text, element structure, and image bytes against the supplied design, allowing for
-the requested removal of section labels. Compact spacing is set in `src/styles/home.css`.
-Those reference comparisons are skipped when the optional browser export is absent.
+production output in `build/`. Run `npm test -- --watchAll=false` for navigation,
+routing, deferred video loading, playback, and reduced-motion tests. Compact spacing is set in
+`src/styles/home.css`.
+
+The hero uses `src/videos/hero.mp4` with `src/images/hero-poster.jpg` as its loading
+and reduced-motion fallback. Playback is silent and loops automatically, with a
+pause button. The 20.4 MB loop downloads at low priority after the page loads and
+the browser is idle, then plays from a fully buffered local URL. The poster stays
+visible during download or on failure; reduced-motion/data-saving preferences
+avoid the video download. Source photos and reproduction scripts live in `gaussian-morph/`;
+see its README to rebuild the final web video. Intermediate renders, model files,
+and Python environments are not required to run the website or included in Git.
 
 ## Install
 
