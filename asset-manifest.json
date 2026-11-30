@@ -1,10 +1,10 @@
 {
   "files": {
-    "main.css": "/static/css/main.4383450e.css",
-    "main.js": "/static/js/main.e83155b2.js",
+    "main.css": "/static/css/main.2f5992c3.css",
+    "main.js": "/static/js/main.a8ef3701.js",
     "static/js/787.93b0a6bc.chunk.js": "/static/js/787.93b0a6bc.chunk.js",
-    "static/media/vanishing.mp4": "/static/media/vanishing.c8392133d85dbb195b84.mp4",
     "static/media/Slides_IROS18.pdf": "/static/media/Slides_IROS18.83669e7002e92960b943.pdf",
+    "static/media/hero.mp4": "/static/media/hero.daa5031ac62a2874e726.mp4",
     "static/media/WireframeDetector.gif": "/static/media/WireframeDetector.237974fb11f8ba2b73c1.gif",
     "static/media/Slides_PhD_iago.pdf": "/static/media/Slides_PhD_iago.c9d33a7b045b6c406817.pdf",
     "static/media/SummerCampMIL23.pdf": "/static/media/SummerCampMIL23.e1fbb36a27f0861a158c.pdf",
@@ -23,23 +23,28 @@
     "static/media/MlCircleBackground.jpg": "/static/media/MlCircleBackground.8ef69860a3dfc0de5d0c.jpg",
     "static/media/GA_10AZ_103000856_2S_2020-21.pdf": "/static/media/GA_10AZ_103000856_2S_2020-21.cfe2ce1f25f957a811e4.pdf",
     "static/media/GA_10II_105000059_1S_2020-21.pdf": "/static/media/GA_10II_105000059_1S_2020-21.6aa6d6259bd26b939176.pdf",
-    "static/media/LineSegmentDetection.jpg": "/static/media/LineSegmentDetection.98b33c63cb50e480f913.jpg",
     "static/media/GraffterBackground.jpg": "/static/media/GraffterBackground.d91e62569992966a1ed4.jpg",
-    "static/media/FeatureDescription.jpg": "/static/media/FeatureDescription.f1032098e25db88bdf17.jpg",
+    "static/media/hero-poster.jpg": "/static/media/hero-poster.2aa4505d504ae0cf0f48.jpg",
     "static/media/BeblidImg.png": "/static/media/BeblidImg.5b8c713ad3fbac90ccd5.png",
     "static/media/iago_suarez_resume.pdf": "/static/media/iago_suarez_resume.6308a22f94d0670bb83c.pdf",
     "static/media/BookkerBackground.jpg": "/static/media/BookkerBackground.350b45048871a4a05d07.jpg",
+    "static/media/remixicon.woff2": "/static/media/remixicon.11bc908555df35c11b24.woff2",
     "static/media/XoiaBackground.jpg": "/static/media/XoiaBackground.50b99de04a9482b74849.jpg",
     "static/media/BelidImg.png": "/static/media/BelidImg.c824f410b928f5b84f87.png",
     "static/media/mypicture.jpg": "/static/media/mypicture.bc93879b9b3d3fd7903a.jpg",
+    "static/media/jetbrains-mono-medium.ttf": "/static/media/jetbrains-mono-medium.3f86133045d8bafae518.ttf",
     "static/media/WhiteMirrorBackground.jpg": "/static/media/WhiteMirrorBackground.0752c6f8c832fbad1e51.jpg",
+    "static/media/manrope-semibold.ttf": "/static/media/manrope-semibold.8488b928f8d8e42fe482.ttf",
+    "static/media/manrope-medium.ttf": "/static/media/manrope-medium.ec3f86fd564b9e9d0361.ttf",
+    "static/media/manrope-regular.ttf": "/static/media/manrope-regular.c445261fb05071bfccf7.ttf",
+    "static/media/manrope-bold.ttf": "/static/media/manrope-bold.ada5a69679b6b333a906.ttf",
     "index.html": "/index.html",
-    "main.4383450e.css.map": "/static/css/main.4383450e.css.map",
-    "main.e83155b2.js.map": "/static/js/main.e83155b2.js.map",
+    "main.2f5992c3.css.map": "/static/css/main.2f5992c3.css.map",
+    "main.a8ef3701.js.map": "/static/js/main.a8ef3701.js.map",
     "787.93b0a6bc.chunk.js.map": "/static/js/787.93b0a6bc.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.4383450e.css",
-    "static/js/main.e83155b2.js"
+    "static/css/main.2f5992c3.css",
+    "static/js/main.a8ef3701.js"
   ]
 }
