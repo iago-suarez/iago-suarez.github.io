@@ -1,4 +1,5 @@
 import { projects } from "../../data/home";
+import { Section, ResourceLinks } from "./shared";
 
 function ProjectCard({ project }) {
   return (
@@ -25,19 +26,7 @@ function ProjectCard({ project }) {
           <p className="mt-2 text-sm text-background-200 leading-relaxed">
             {project.description}
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {project.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="px-3 py-1 rounded-full bg-background-50/15 backdrop-blur text-xs text-background-50 hover:bg-background-50 hover:text-foreground-950 whitespace-nowrap cursor-pointer transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+          <ResourceLinks links={project.links} variant="project" />
         </div>
       </div>
     </div>
@@ -46,25 +35,20 @@ function ProjectCard({ project }) {
 
 export default function Projects() {
   return (
-    <section
+    <Section
       id="projects"
-      className="px-4 md:px-10 lg:px-20 section-spacing bg-foreground-950"
+      title="Other Projects"
+      background="bg-foreground-950"
+      light
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="section-heading">
-          <h2 className="font-heading text-3xl md:text-5xl font-semibold text-background-50">
-            Other Projects
-          </h2>
-        </div>
-        <p className="project-intro text-background-300">
-          Companies and projects I am specially proud of:
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[320px] gap-4">
-          {projects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
+      <p className="project-intro text-background-300">
+        Companies and projects I am specially proud of:
+      </p>
+      <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[320px] gap-4">
+        {projects.map((project) => (
+          <ProjectCard key={project.title} project={project} />
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

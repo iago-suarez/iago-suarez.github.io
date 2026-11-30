@@ -1,5 +1,4 @@
 import React from 'react'
-import '../App.css'
 import ElsedHeader from '../images/ElsedHeader.jpg'
 import * as Icon from 'react-bootstrap-icons'
 

@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import heroVideo from "../../videos/hero.mp4";
 import heroPoster from "../../images/hero-poster.jpg";
+import { sections } from "../../data/profile";
 
 export default function Hero() {
   const videoRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const [videoSrc, setVideoSrc] = useState(null);
   const [reducedMotion, setReducedMotion] = useState(
-    () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false,
+    () =>
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false,
   );
 
   useEffect(() => {
@@ -71,7 +73,9 @@ export default function Hero() {
       if (!videoSrc || paused || reducedMotion || document.hidden) {
         video.pause();
       } else {
-        video.play()?.catch(() => { if (!cancelled) setPaused(true); });
+        video.play()?.catch(() => {
+          if (!cancelled) setPaused(true);
+        });
       }
     };
     updatePlayback();
@@ -102,8 +106,14 @@ export default function Hero() {
         preload="none"
         onError={() => setVideoSrc(null)}
       />
-      <div aria-hidden="true" className="hero-text-shade absolute inset-0"></div>
-      <div aria-hidden="true" className="hero-edge-shade absolute inset-0"></div>
+      <div
+        aria-hidden="true"
+        className="hero-text-shade absolute inset-0"
+      ></div>
+      <div
+        aria-hidden="true"
+        className="hero-edge-shade absolute inset-0"
+      ></div>
       <div className="relative z-10 w-full h-full min-h-[560px] flex items-center px-4 md:px-10 lg:px-20">
         <div className="max-w-2xl pt-16 animate-rise">
           <span className="inline-block font-label text-xs tracking-widest uppercase text-primary-200 mb-4">
@@ -121,30 +131,32 @@ export default function Hero() {
             }
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#publications"
-              className="px-6 py-3 rounded-full bg-primary-500 hover:bg-primary-600 text-background-50 font-semibold text-sm whitespace-nowrap cursor-pointer transition-colors"
-            >
-              {"View Publications"}
-            </a>
-            <a
-              href="#education"
-              className="px-5 py-3 rounded-full border border-background-50/40 text-background-50 hover:bg-background-50/15 backdrop-blur-sm text-sm font-medium whitespace-nowrap cursor-pointer transition-colors"
-            >
-              {"Education"}
-            </a>
-            <a
-              href="#teaching"
-              className="px-5 py-3 rounded-full border border-background-50/40 text-background-50 hover:bg-background-50/15 backdrop-blur-sm text-sm font-medium whitespace-nowrap cursor-pointer transition-colors"
-            >
-              {"Teaching"}
-            </a>
-            <a
-              href="#presentations"
-              className="px-5 py-3 rounded-full border border-background-50/40 text-background-50 hover:bg-background-50/15 backdrop-blur-sm text-sm font-medium whitespace-nowrap cursor-pointer transition-colors"
-            >
-              {"Presentations"}
-            </a>
+            {sections
+              .filter(([id]) =>
+                [
+                  "publications",
+                  "education",
+                  "teaching",
+                  "presentations",
+                ].includes(id),
+              )
+              .map(([id, label]) => (
+                <a
+                  key={id}
+                  href={"#" + id}
+                  className={
+                    id === "publications"
+                      ? "px-6 py-3 rounded-full bg-primary-500 hover:bg-primary-600 text-background-50 font-semibold text-sm whitespace-nowrap cursor-pointer transition-colors"
+                      : "px-5 py-3 rounded-full border border-background-50/40 text-background-50 hover:bg-background-50/15 backdrop-blur-sm text-sm font-medium whitespace-nowrap cursor-pointer transition-colors"
+                  }
+                >
+                  {id === "publications"
+                    ? "View Publications"
+                    : id === "presentations"
+                      ? "Presentations"
+                      : label}
+                </a>
+              ))}
           </div>
         </div>
       </div>
@@ -159,8 +171,10 @@ export default function Hero() {
         <button
           type="button"
           className="hero-playback"
-          aria-label={paused ? "Play background video" : "Pause background video"}
-          onClick={() => setPaused(value => !value)}
+          aria-label={
+            paused ? "Play background video" : "Pause background video"
+          }
+          onClick={() => setPaused((value) => !value)}
         >
           {paused ? "Play video" : "Pause video"}
         </button>

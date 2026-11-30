@@ -11,7 +11,7 @@ import Projects from "../components/home/Projects";
 import Contact from "../components/home/Contact";
 import "../styles/home-fonts.css";
 import "../styles/home-icons.css";
-import "../styles/home-reference.css";
+import "../styles/home-theme.css";
 import "../styles/home.css";
 
 export default function Home() {

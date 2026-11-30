@@ -1,38 +1,48 @@
 import { useEffect, useState } from "react";
-import resume from "../../documents/iago_suarez_resume.pdf";
+import { sections } from "../../data/profile";
+import { SocialLinks } from "./shared";
 
-const sections = [
-  ["about", "About"],
-  ["publications", "Publications"],
-  ["education", "Education"],
-  ["teaching", "Teaching"],
-  ["presentations", "Talks"],
-  ["awards", "Awards"],
-  ["projects", "Projects"],
-  ["contact", "Contact"],
-];
-const socials = [
-  ["GitHub", "https://github.com/iago-suarez", "ri-github-line"],
-  [
-    "Scholar",
-    "https://scholar.google.es/citations?user=6CRh05wAAAAJ&hl=es&oi=ao",
-    "ri-graduation-cap-line",
-  ],
-  ["Twitter", "https://twitter.com/IagoSuarez0", "ri-twitter-x-line"],
-  ["LinkedIn", "https://www.linkedin.com/in/iago-suarez/", "ri-linkedin-line"],
-  ["Resume", resume, "ri-file-user-line"],
-];
+function NavigationLinks({ active, solid, mobile = false, onNavigate }) {
+  return (
+    <ul
+      className={
+        mobile ? "flex flex-col py-2" : "hidden lg:flex items-center gap-1"
+      }
+    >
+      {sections.map(([id, label]) => (
+        <li key={id}>
+          <a
+            href={`#${id}`}
+            onClick={onNavigate}
+            aria-current={active === id ? "location" : undefined}
+            className={
+              mobile
+                ? "block py-3 text-foreground-800 font-medium border-b border-background-200 cursor-pointer"
+                : `px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap cursor-pointer transition-colors ${active === id ? "bg-primary-500 text-background-50" : solid ? "text-foreground-700 hover:text-primary-600" : "text-background-50/90 hover:text-background-50"}`
+            }
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const solid = scrolled || open;
+  const closeMenu = () => setOpen(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     const onKeyDown = (event) => {
-      if (event.key === "Escape") {
+      if (
+        event.key === "Escape" &&
+        document.getElementById("mobile-navigation")
+      ) {
         setOpen(false);
         document.getElementById("menu-toggle")?.focus();
       }
@@ -74,39 +84,17 @@ export default function Navigation() {
       >
         <a
           href="#top"
-          onClick={() => setOpen(false)}
+          onClick={closeMenu}
           className={`font-heading text-xl font-semibold whitespace-nowrap cursor-pointer ${solid ? "text-foreground-950" : "text-background-50"}`}
         >
           Iago Suárez<span className="text-primary-500">.</span>
         </a>
-        <ul className="hidden lg:flex items-center gap-1">
-          {sections.map(([id, label]) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                aria-current={active === id ? "location" : undefined}
-                className={`px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap cursor-pointer transition-colors ${active === id ? "bg-primary-500 text-background-50" : solid ? "text-foreground-700 hover:text-primary-600" : "text-background-50/90 hover:text-background-50"}`}
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="hidden lg:flex items-center gap-1">
-          {socials.map(([label, href, icon]) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={label}
-              title={label}
-              className={`w-9 h-9 flex items-center justify-center rounded-full cursor-pointer transition-colors ${solid ? "text-foreground-700 hover:bg-background-200" : "text-background-50 hover:bg-background-50/15"}`}
-            >
-              <i aria-hidden="true" className={`${icon} text-lg`} />
-            </a>
-          ))}
-        </div>
+        <NavigationLinks active={active} solid={solid} onNavigate={closeMenu} />
+        <SocialLinks
+          iconsOnly
+          className="hidden lg:flex items-center gap-1"
+          linkClassName={`w-9 h-9 flex items-center justify-center rounded-full cursor-pointer transition-colors ${solid ? "text-foreground-700 hover:bg-background-200" : "text-background-50 hover:bg-background-50/15"}`}
+        />
         <button
           id="menu-toggle"
           type="button"
@@ -127,34 +115,11 @@ export default function Navigation() {
           id="mobile-navigation"
           className="lg:hidden bg-background-50 border-t border-background-200 px-4 pb-6 mobile-navigation"
         >
-          <ul className="flex flex-col py-2">
-            {sections.map(([id, label]) => (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  onClick={() => setOpen(false)}
-                  aria-current={active === id ? "location" : undefined}
-                  className="block py-3 text-foreground-800 font-medium border-b border-background-200 cursor-pointer"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-2 pt-3">
-            {socials.map(([label, href, icon]) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-background-100 text-sm text-foreground-800 whitespace-nowrap cursor-pointer"
-              >
-                <i aria-hidden="true" className={icon} />
-                {label}
-              </a>
-            ))}
-          </div>
+          <NavigationLinks active={active} mobile onNavigate={closeMenu} />
+          <SocialLinks
+            className="flex flex-wrap gap-2 pt-3"
+            linkClassName="flex items-center gap-1 px-3 py-1.5 rounded-full bg-background-100 text-sm text-foreground-800 whitespace-nowrap cursor-pointer"
+          />
         </div>
       )}
     </header>

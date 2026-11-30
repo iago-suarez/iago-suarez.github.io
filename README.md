@@ -6,9 +6,13 @@ This is just the code of my personal website
 
 The homepage uses a blue palette with Manrope sans-serif headings and body text.
 Its sections live in `src/components/home/`, with publication and project content in
-`src/data/home.js`. The reference styling is scoped to `.home-page` in
-`src/styles/home-reference.css`; interaction and accessibility styles are in
-`src/styles/home.css`. Fonts and icons are served locally from `src/fonts/`.
+`src/data/home.js`, with navigation and social profiles in `src/data/profile.js`.
+Shared section layouts and links live in `src/components/home/shared.js`.
+Tailwind generates the homepage utilities using `tailwind.config.js`; its styles
+are scoped to `.home-page` so the existing Bootstrap project pages are unaffected.
+The palette and small Bootstrap compatibility reset are in `src/styles/home-theme.css`;
+custom layout, interaction, and accessibility styles are in `src/styles/home.css`.
+Fonts and icons are served locally from `src/fonts/`.
 Images, PDFs, videos, the `/elsed` route, and its WebAssembly demo use the existing
 project assets and GitHub Pages setup.
 

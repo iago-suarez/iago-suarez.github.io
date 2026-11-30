@@ -1,19 +1,5 @@
-import { Link } from "react-router-dom";
 import { publications } from "../../data/home";
-
-function PublicationLink({ href, children }) {
-  const className =
-    "px-3 py-1.5 rounded-full border border-background-300 text-xs font-medium text-foreground-800 hover:bg-foreground-950 hover:text-background-50 hover:border-foreground-950 whitespace-nowrap cursor-pointer transition-colors";
-  return href === "/elsed" ? (
-    <Link to={href} className={className}>
-      {children}
-    </Link>
-  ) : (
-    <a href={href} target="_blank" rel="noreferrer" className={className}>
-      {children}
-    </a>
-  );
-}
+import { Section, ResourceLinks } from "./shared";
 
 function PublicationCard({ publication }) {
   return (
@@ -40,15 +26,17 @@ function PublicationCard({ publication }) {
         <h3 className="font-heading text-lg md:text-xl font-semibold text-foreground-950 leading-snug">
           {publication.title}
         </h3>
-        {publication.authors}
-        {publication.description}
-        <div className="publication-links flex flex-wrap gap-2">
-          {publication.links.map((link) => (
-            <PublicationLink key={link.href} href={link.href}>
-              {link.label}
-            </PublicationLink>
-          ))}
-        </div>
+        <p className="mt-2 text-sm text-foreground-600">
+          {publication.authors}
+        </p>
+        <p className="text-xs md:text-sm text-foreground-500 italic">
+          <span className="not-italic font-medium">{publication.venue}</span>
+          {publication.description}
+        </p>
+        <ResourceLinks
+          links={publication.links}
+          className="publication-links flex flex-wrap gap-2"
+        />
       </div>
     </article>
   );
@@ -56,25 +44,16 @@ function PublicationCard({ publication }) {
 
 export default function Publications() {
   return (
-    <section
+    <Section
       id="publications"
-      className="px-4 md:px-10 lg:px-20 section-spacing bg-background-100"
+      title="Publications"
+      background="bg-background-100"
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="section-heading">
-          <h2 className="font-heading text-3xl md:text-5xl font-semibold text-foreground-950">
-            Publications
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 gap-5">
-          {publications.map((publication) => (
-            <PublicationCard
-              key={publication.title}
-              publication={publication}
-            />
-          ))}
-        </div>
+      <div className="grid grid-cols-1 gap-5">
+        {publications.map((publication) => (
+          <PublicationCard key={publication.title} publication={publication} />
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }
