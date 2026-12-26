@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.2f5992c3.css",
-    "main.js": "/static/js/main.a8ef3701.js",
+    "main.js": "/static/js/main.582aeb62.js",
     "static/js/787.93b0a6bc.chunk.js": "/static/js/787.93b0a6bc.chunk.js",
     "static/media/Slides_IROS18.pdf": "/static/media/Slides_IROS18.83669e7002e92960b943.pdf",
     "static/media/hero.mp4": "/static/media/hero.daa5031ac62a2874e726.mp4",
@@ -26,7 +26,7 @@
     "static/media/GraffterBackground.jpg": "/static/media/GraffterBackground.d91e62569992966a1ed4.jpg",
     "static/media/hero-poster.jpg": "/static/media/hero-poster.2aa4505d504ae0cf0f48.jpg",
     "static/media/BeblidImg.png": "/static/media/BeblidImg.5b8c713ad3fbac90ccd5.png",
-    "static/media/iago_suarez_resume.pdf": "/static/media/iago_suarez_resume.6308a22f94d0670bb83c.pdf",
+    "static/media/iago_suarez_resume.pdf": "/static/media/iago_suarez_resume.bfcf353645c1e4522d7e.pdf",
     "static/media/BookkerBackground.jpg": "/static/media/BookkerBackground.350b45048871a4a05d07.jpg",
     "static/media/remixicon.woff2": "/static/media/remixicon.11bc908555df35c11b24.woff2",
     "static/media/XoiaBackground.jpg": "/static/media/XoiaBackground.50b99de04a9482b74849.jpg",
@@ -40,11 +40,11 @@
     "static/media/manrope-bold.ttf": "/static/media/manrope-bold.ada5a69679b6b333a906.ttf",
     "index.html": "/index.html",
     "main.2f5992c3.css.map": "/static/css/main.2f5992c3.css.map",
-    "main.a8ef3701.js.map": "/static/js/main.a8ef3701.js.map",
+    "main.582aeb62.js.map": "/static/js/main.582aeb62.js.map",
     "787.93b0a6bc.chunk.js.map": "/static/js/787.93b0a6bc.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.2f5992c3.css",
-    "static/js/main.a8ef3701.js"
+    "static/js/main.582aeb62.js"
   ]
 }
